@@ -23,8 +23,10 @@ from gwsoap.methods.GetFolderListRequest import GetFolderListRequest
 from gwsoap.methods.GetProxyListRequest import GetProxyListRequest
 from gwsoap.methods.CreateProxyAccessRequest import CreateProxyAccessRequest
 from gwsoap.methods.GetProxyAccessListRequest import GetProxyAccessListRequest
+from gwsoap.methods.ModifyProxyAccessRequest import ModifyProxyAccessRequest
 
 from gwsoap.types.AccessRight import AccessRight
+from gwsoap.types.AccessRightChanges import AccessRightChanges
 from gwsoap.types.AccessRightEntry import AccessRightEntry
 from gwsoap.types.AddressBookItem import AddressBookItem
 from gwsoap.types.Appointment import Appointment
@@ -254,6 +256,16 @@ class GWEasySoap:
         response = self.client.create_proxy_access(CreateProxyAccessRequest(entry=entry), self._ctx)
         self._raise_on_bad_status(response, "create_proxy_access")
         return response.id
+
+    def modify_proxy_access(self, entry_id: str, read: bool = True, write: bool = False) -> None:
+        """Set mail, appointment, note and task rights of the proxy access entry ``entry_id``
+        (an :class:`AccessRightEntry` ``id`` from :meth:`get_proxy_access_list`).
+        """
+        right = AccessRight(read=read, write=write)
+        entry = AccessRightEntry(mail=right, appointment=right, note=right, task=right)
+        request = ModifyProxyAccessRequest(id=entry_id, updates=AccessRightChanges(update=entry))
+        response = self.client.modify_proxy_access(request, self._ctx)
+        self._raise_on_bad_status(response, "modify_proxy_access")
 
     # -- address book ------------------------------------------------------
 

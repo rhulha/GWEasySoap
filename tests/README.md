@@ -36,5 +36,11 @@ office. They are ordered from the simplest task to the hardest.
 | 09 | `09_read_body.py` | Fetch and decode a single item's body |
 | 10 | `10_send_mail.py` | **Sends** a mail (self-send) |
 | 11 | `11_create_appointment.py` | **Creates** a calendar appointment |
+| 12 | `12_login_redirect.py` | Log in as a user on another POA; verify the redirect is followed |
+| 13 | `13_export_frequent_contacts.py` | List personal address books, export "Frequent Contacts" to CSV |
+| 14 | `14_proxy_access_list.py` | Who has proxy access to the mailbox, with R/W rights per item type |
+| 15 | `15_proxy_rights.py` | Mailboxes the user may proxy into, with the rights looked up on each target |
+| 16 | `16_grant_proxy_access.py` | **Grants** `GW_PROXY_USER` read access to the mailbox |
+| 17 | `17_rules.py` | List the rules and **create** a (disabled) auto-reply rule via raw `gwsoap` calls |
 
-Scripts 10 and 11 modify the mailbox; run them only against a test account.
+Scripts 10, 11, 16 and 17 modify the mailbox; run them only against a test account.
