@@ -53,7 +53,8 @@ instance methods (`login`, `login_trusted_app`, `login_with_any_user`) return a
 boolean instead, if you prefer to manage the instance yourself.
 
 Constructor options: `application` (the name reported to GroupWise),
-`debug`, and `verify_ssl`.
+`debug`, `verify_ssl`, and `version` (the SOAP schema version sent at login,
+default `"1.14"`; use a lower value such as `"1.04"` for older GroupWise servers).
 
 ### What you can do
 

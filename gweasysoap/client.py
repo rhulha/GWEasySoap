@@ -2,6 +2,7 @@
 
 import logging
 from datetime import datetime
+from decimal import Decimal
 from typing import Any, Mapping, Optional, Sequence, Union
 
 from gwsoap.service.groupwise_client import GroupWiseClient
@@ -71,11 +72,14 @@ class GWEasySoap:
     """
 
     def __init__(self, application: str = "GWEasySoap", debug: bool = False,
-                 verify_ssl: bool = True):
+                 verify_ssl: bool = True, version: str = "1.14"):
+        """``version`` is the GroupWise SOAP schema version sent at login; older
+        servers may need a lower value (e.g. ``"1.04"`` for GroupWise 8.0.2)."""
         self.client: Optional[GroupWiseClient] = None
         self.session: Optional[str] = None
         self.login_resp: Optional[LoginResponse] = None
         self.application = application
+        self.version = version
         self.debug = debug
         self.verify_ssl = verify_ssl
 
@@ -165,7 +169,8 @@ class GWEasySoap:
 
     def _attempt_login(self, endpoint: str, auth):
         self.client = GroupWiseClient(endpoint, debug=self.debug, verify_ssl=self.verify_ssl)
-        login_req = LoginRequest(auth=auth, application=self.application, language="en")
+        login_req = LoginRequest(auth=auth, application=self.application, language="en",
+                                 version=Decimal(self.version))
         return self.client.login(login_req)
 
     def _attempt_redirect(self, endpoint: str, host, auth):
@@ -355,9 +360,7 @@ class GWEasySoap:
 
     def get_full_item(self, item_id: str):
         """Return a single item including its message body view."""
-        from gwsoap.types.View import View
-
-        request = GetItemRequest(id=item_id, view=View(value=["message"]))
+        request = GetItemRequest(id=item_id, view="message")
         response = self.client.get_item(request, self._ctx)
         return response.item if response and response.item else None
 

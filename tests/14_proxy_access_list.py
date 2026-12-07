@@ -14,7 +14,9 @@ def format_misc(misc):
     if misc is None:
         return ""
     flags = (("alarms", misc.alarms), ("notify", misc.notify),
-             ("read_hidden", misc.read_hidden), ("setup", misc.setup))
+             ("read_hidden", misc.read_hidden), ("setup", misc.setup),
+             ("setup_security", misc.setup_security), ("folders", misc.folders),
+             ("rules", misc.rules))
     return ",".join(name for name, granted in flags if granted)
 
 

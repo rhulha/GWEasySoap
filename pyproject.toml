@@ -16,7 +16,7 @@ classifiers = [
     "Operating System :: OS Independent",
     "Topic :: Communications :: Email",
 ]
-dependencies = ["gwsoap>=1.0.3"]
+dependencies = ["gwsoap>=1.0.5"]
 
 [project.urls]
 Homepage = "https://github.com/rhulha/GWEasySoap"
