@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "gweasysoap"
-version = "0.1.6"
+dynamic = ["version"]
 description = "A helper library for the GroupWise SOAP API (gwsoap)."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -23,6 +23,9 @@ Homepage = "https://github.com/rhulha/GWEasySoap"
 Documentation = "https://github.com/rhulha/GWEasySoap#readme"
 Repository = "https://github.com/rhulha/GWEasySoap"
 "Bug Reports" = "https://github.com/rhulha/GWEasySoap/issues"
+
+[tool.hatch.version]
+path = "gweasysoap/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["gweasysoap"]
