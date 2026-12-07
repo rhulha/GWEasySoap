@@ -26,6 +26,7 @@ from gwsoap.methods.CreateProxyAccessRequest import CreateProxyAccessRequest
 from gwsoap.methods.GetProxyAccessListRequest import GetProxyAccessListRequest
 from gwsoap.methods.ModifyProxyAccessRequest import ModifyProxyAccessRequest
 
+from gwsoap.types.AccessMiscRight import AccessMiscRight
 from gwsoap.types.AccessRight import AccessRight
 from gwsoap.types.AccessRightChanges import AccessRightChanges
 from gwsoap.types.AccessRightEntry import AccessRightEntry
@@ -250,24 +251,30 @@ class GWEasySoap:
         return response.access_rights.entry
 
     def create_proxy_access(self, email: str, display_name: str, read: bool = True,
-                            write: bool = False) -> str:
+                            write: bool = False,
+                            misc: Optional[AccessMiscRight] = None) -> str:
         """Grant ``email`` proxy access to the logged-in mailbox; returns the new entry id.
 
-        GroupWise silently ignores entries without a ``display_name``.
+        ``misc`` sets the other rights (alarms, notify, read_hidden, setup,
+        setup_security, folders, rules). GroupWise silently ignores entries
+        without a ``display_name``.
         """
         right = AccessRight(read=read, write=write)
         entry = AccessRightEntry(display_name=display_name, email=email,
-                                 mail=right, appointment=right, note=right, task=right)
+                                 mail=right, appointment=right, note=right, task=right,
+                                 misc=misc)
         response = self.client.create_proxy_access(CreateProxyAccessRequest(entry=entry), self._ctx)
         self._raise_on_bad_status(response, "create_proxy_access")
         return response.id
 
-    def modify_proxy_access(self, entry_id: str, read: bool = True, write: bool = False) -> None:
+    def modify_proxy_access(self, entry_id: str, read: bool = True, write: bool = False,
+                            misc: Optional[AccessMiscRight] = None) -> None:
         """Set mail, appointment, note and task rights of the proxy access entry ``entry_id``
-        (an :class:`AccessRightEntry` ``id`` from :meth:`get_proxy_access_list`).
+        (an :class:`AccessRightEntry` ``id`` from :meth:`get_proxy_access_list`),
+        and the other rights if ``misc`` is given.
         """
         right = AccessRight(read=read, write=write)
-        entry = AccessRightEntry(mail=right, appointment=right, note=right, task=right)
+        entry = AccessRightEntry(mail=right, appointment=right, note=right, task=right, misc=misc)
         request = ModifyProxyAccessRequest(id=entry_id, updates=AccessRightChanges(update=entry))
         response = self.client.modify_proxy_access(request, self._ctx)
         self._raise_on_bad_status(response, "modify_proxy_access")

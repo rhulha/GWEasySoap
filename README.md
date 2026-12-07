@@ -60,7 +60,8 @@ default `"1.14"`; use a lower value such as `"1.04"` for older GroupWise servers
 
 - **Users / mailboxes** – `get_user_list`, `get_user_mailboxes`
 - **Proxies** – `get_proxy_list`, `get_proxy_access_list`, `create_proxy_access`,
-  `modify_proxy_access`
+  `modify_proxy_access` (pass `misc=AccessMiscRight(...)` from `gwsoap.types.AccessMiscRight`
+  to set alarms, notify, read_hidden, setup, setup_security, folders and rules)
 - **Address book** – `get_system_address_book`, `get_address_book_entries`
 - **Folders** – `get_mailbox`, `get_trash_folder`, `get_calendar`,
   `get_system_folder`, `get_folder_list`, `get_shared_folder_by_name`
